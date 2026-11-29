@@ -47,6 +47,8 @@ h1 .gold { background: linear-gradient(95deg, var(--brass3), var(--brass) 45%, v
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
 /* top accomplishments */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 4px; }
+.badges img { height: 20px; display: block; }
 .wins { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0 6px; }
 @media (min-width: 680px) { .wins { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .wins { grid-template-columns: repeat(3, 1fr); } }
@@ -137,9 +139,21 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
   </div>
   <svg class="pulse-line" viewBox="0 0 1100 34" preserveAspectRatio="none"><path d="M0 22 H420 l14 -12 l18 22 l16 -30 l18 32 l14 -12 H700 l10 -7 l12 12 l10 -5 H1100"/></svg>
 
+  <div class="badges" aria-label="GitHub badges">
+    <!-- badges:start -->
+    <img src="https://img.shields.io/badge/upstream_fixes_from_my_reports-12_projects-10b981?style=flat-square&amp;labelColor=0a0f19" alt="Fixes merged" loading="lazy">
+    <img src="https://img.shields.io/badge/merged_PRs-4-10b981?style=flat-square&amp;labelColor=0a0f19" alt="Merged PRs" loading="lazy">
+    <img src="https://img.shields.io/badge/issues_filed-132-f59e0b?style=flat-square&amp;labelColor=0a0f19" alt="Issues filed" loading="lazy">
+    <img src="https://img.shields.io/badge/GitHub_achievement-Pull_Shark-dfc58a?style=flat-square&amp;labelColor=0a0f19&amp;logo=github&amp;logoColor=dfc58a" alt="Pull Shark" loading="lazy">
+    <img src="https://img.shields.io/badge/GitHub_achievement-YOLO-cfab66?style=flat-square&amp;labelColor=0a0f19&amp;logo=github&amp;logoColor=cfab66" alt="YOLO" loading="lazy">
+    <a href="https://glama.ai/mcp/connectors/io.github.Timothymycompc/solana-pulse-gateway"><img src="https://glama.ai/mcp/connectors/io.github.Timothymycompc/solana-pulse-gateway/badges/score.svg" alt="Solana Pulse on Glama" loading="lazy"></a>
+    <a href="https://mcptry.com/servers/io.github.Timothymycompc/solana-pulse-gateway"><img src="https://mcptry.com/badge/io.github.Timothymycompc/solana-pulse-gateway" alt="mcptry" loading="lazy"></a>
+    <a href="https://ghcommits.com/u/Timothymycompc"><img src="https://ghcommits.com/api/badge/Timothymycompc.svg" alt="GitHub Commits Badge" loading="lazy"></a>
+    <!-- badges:end -->
+  </div>
+
   <div class="kicker" style="margin-top:10px">Biggest accomplishments</div>
   <div class="wins">
-    <div class="win" style="--acc:var(--safe);animation-delay:.03s"><div class="n">2</div><b>First real outside users 🎉</b><span>London + Buenos Aires used Drain Check to trace a drained wallet (Nov 2026) — not me, not a bot. offline since Nov 27; traces now run on my phone.</span></div>
     <div class="win" style="--acc:var(--safe);animation-delay:.05s"><div class="n"><span data-auto="fixed">12</span></div><b>Projects merged fixes from my bug reports</b><span>Found a Solana bug in real data; filed 34 reports. <a href="#oss" data-tab="oss">see fixes</a></span></div>
     <div class="win" style="animation-delay:.12s"><div class="n">9/9</div><b>Attack cases caught by Solana Pulse</b><span>0 false blocks on 200 real transactions. <a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a></span></div>
     <div class="win" style="animation-delay:.19s"><div class="n">19</div><b>Safety tools built, paid per call</b><span>MCP + x402 USDC, in the official MCP registry. Offline during the rebuild. <a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a></span></div>
@@ -218,7 +232,7 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
         <h3>Still working on</h3>
         <ul>
           <li><b>Coding without AI help</b> — hand-coding fundamentals are next.</li>
-          <li><b>Getting real users</b> — after 180k+ calls from directories and monitors, the first 2 real outside users arrived Nov 2026 (Drain Check, London + Buenos Aires). Now: turning 2 into many.</li>
+          <li><b>Getting real users</b> — Pulse handled 180k+ calls, but from directories, monitors and tests, not customers. Distribution is the skill I'm learning now.</li>
           <li><b>Finishing before starting</b> — one project at a time now.</li>
           <li><b>Money made so far: $0</b> — what it bought: skills, a public track record, fixes in other teams' code.</li>
         </ul>
