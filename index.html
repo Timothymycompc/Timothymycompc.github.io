@@ -7,7 +7,7 @@
 <meta name="description" content="Self-taught builder: safety tools for AI agents and people on Solana, Telegram bots, cloud services, honest research. Live projects, code and links.">
 <link rel="canonical" href="https://timothymycompc.github.io/">
 <meta property="og:title" content="Timothy · Builder Portfolio">
-<meta property="og:description" content="Solana Pulse, Telegram bots, cloud services and honest research — ~250 hours since Aug 2026, mostly built on a phone.">
+<meta property="og:description" content="Solana Pulse, Telegram bots, cloud services and honest research — ~317 hours since Aug 2026, mostly built on a phone.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f19'/%3E%3Cpath d='M4 17h7l2-5 3 10 3-13 2 8h7' fill='none' stroke='%23dfc58a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -89,6 +89,7 @@ td .muted { font-family: var(--mono); font-size: 12px; color: var(--faint); }
 .st.live { color: var(--safe); border: 1px solid rgba(16,185,129,.45); background: rgba(16,185,129,.08); }
 .st.built { color: var(--caution); border: 1px solid rgba(245,158,11,.45); background: rgba(245,158,11,.08); }
 .st.off { color: var(--muted, #8b93a7); border: 1px solid rgba(139,147,167,.45); background: rgba(139,147,167,.08); }
+.st.local { color: #60a5fa; border: 1px solid rgba(96,165,250,.45); background: rgba(96,165,250,.08); }
 .st.res { color: var(--brass); border: 1px solid rgba(223,197,138,.45); background: rgba(223,197,138,.08); }
 .st.live i { width: 6px; height: 6px; border-radius: 50%; background: var(--safe); animation: ping 1.8s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.6); } 80%, 100% { box-shadow: 0 0 0 6px rgba(16,185,129,0); } }
@@ -127,7 +128,7 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
       <div class="kicker">Timothy · self-taught builder · Solana · cloud · AI</div>
       <h1>I build <span class="gold">safety tools</span> for people and AI agents that move money.</h1>
       <p class="lede">Built in my off-work hours since Aug 30, 2026, mostly from a phone. Everything below is public, with real numbers.</p>
-      <p class="lede"><b>Status, Nov 29:</b> every hosted service has been offline since Nov 27, when a billing problem on my Google Cloud account switched them all off at once. The code is safe and nothing was lost. I'm rebuilding each tool as its own small, scoped project off Google Cloud, Pulse first; meanwhile the drain and rug checks run on my phone. <a href="https://github.com/Timothymycompc/dev-log/blob/master/updates/2026-11-28-pulse-offline.md">full update</a></p>
+      <p class="lede"><b>Status, Nov 29:</b> everything that ran on my Google Cloud account is <b>retired</b>: a billing problem switched it all off at once on Nov 27. The code is safe and nothing was lost. I'm rebuilding each tool as its own small project with a clear scope that runs locally first; the drain and rug checks already run on my phone. <a href="https://github.com/Timothymycompc/dev-log/blob/master/updates/2026-11-28-pulse-offline.md">full update</a></p>
     </div>
     <div class="quick">
       <a class="primary" href="mailto:timothymycompc@gmail.com?subject=Hiring%20Timothy">Hire me · email</a>
@@ -144,7 +145,7 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
     <img src="https://img.shields.io/badge/upstream_fixes_from_my_reports-13_projects-10b981?style=flat-square&amp;labelColor=0a0f19" alt="Fixes merged" loading="lazy">
     <img src="https://img.shields.io/badge/merged_PRs-4-10b981?style=flat-square&amp;labelColor=0a0f19" alt="Merged PRs" loading="lazy">
     <img src="https://img.shields.io/badge/issues_filed-132-f59e0b?style=flat-square&amp;labelColor=0a0f19" alt="Issues filed" loading="lazy">
-    <img src="https://img.shields.io/badge/GitHub_achievement-Pull_Shark-dfc58a?style=flat-square&amp;labelColor=0a0f19&amp;logo=github&amp;logoColor=dfc58a" alt="Pull Shark" loading="lazy">
+    <img src="https://img.shields.io/badge/GitHub_achievement-Pull_Shark_x2-dfc58a?style=flat-square&amp;labelColor=0a0f19&amp;logo=github&amp;logoColor=dfc58a" alt="Pull Shark x2" loading="lazy">
     <img src="https://img.shields.io/badge/GitHub_achievement-YOLO-cfab66?style=flat-square&amp;labelColor=0a0f19&amp;logo=github&amp;logoColor=cfab66" alt="YOLO" loading="lazy">
     <a href="https://ai.lounge.ai/@timothymycompc"><img src="https://img.shields.io/badge/AI_Lounge-Plugged_In_x3-f97316?style=flat-square&amp;labelColor=0a0f19" alt="AI Lounge: Plugged In x3" loading="lazy"></a>
     <a href="https://ai.lounge.ai/@timothymycompc"><img src="https://img.shields.io/badge/AI_Lounge-Shipper_x2-f97316?style=flat-square&amp;labelColor=0a0f19" alt="AI Lounge: Shipper x2" loading="lazy"></a>
@@ -159,9 +160,9 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
   <div class="wins">
     <div class="win" style="--acc:var(--safe);animation-delay:.05s"><div class="n"><span data-auto="fixed">13</span></div><b>Projects merged fixes from my bug reports</b><span>Found a Solana bug in real data; filed 34 reports. <a href="#oss" data-tab="oss">see fixes</a></span></div>
     <div class="win" style="animation-delay:.12s"><div class="n">9/9</div><b>Attack cases caught by Solana Pulse</b><span>0 false blocks on 200 real transactions. <a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a></span></div>
-    <div class="win" style="animation-delay:.19s"><div class="n">19</div><b>Safety tools built, paid per call</b><span>MCP + x402 USDC, in the official MCP registry. Offline during the rebuild. <a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a></span></div>
-    <div class="win" style="--acc:var(--safe);animation-delay:.26s"><div class="n">8</div><b>Services shipped on Google Cloud</b><span>Pulse, Base Pulse, Rug Check, Drain Check, CashOut Check, Trade Desk, Pulse Safety Desk, Wallet Helper. Ran live until Nov 27; now being rebuilt off Google Cloud. <a href="#work" data-tab="work">see work</a></span></div>
-    <div class="win" style="animation-delay:.33s"><div class="n">≈250</div><b>Hours in 10 weeks</b><span>Every day since Oct 10, around a full-time job. <a href="#time" data-tab="time">breakdown</a></span></div>
+    <div class="win" style="animation-delay:.19s"><div class="n">19</div><b>Safety tools built, paid per call</b><span>MCP + x402 USDC, in the official MCP registry. Retired with Google Cloud; being rebuilt. <a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a></span></div>
+    <div class="win" style="--acc:var(--safe);animation-delay:.26s"><div class="n">8</div><b>Services shipped on Google Cloud</b><span>Pulse, Base Pulse, Rug Check, Drain Check, CashOut Check, Trade Desk, Pulse Safety Desk, Wallet Helper. Ran live until Nov 27; all retired, now being rebuilt off Google Cloud. <a href="#work" data-tab="work">see work</a></span></div>
+    <div class="win" style="animation-delay:.33s"><div class="n">≈<span data-auto="hours">317</span></div><b>Hours since Aug 30</b><span>Around a full-time job; every day Oct 10 – Nov 11. <a href="#time" data-tab="time">breakdown</a></span></div>
     <div class="win" style="--acc:var(--caution);animation-delay:.4s"><div class="n">1.5k</div><b>Trading versions tested honestly</b><span>Memecoins, crypto, stocks and forex; published what failed. <a href="trading.html">see results</a></span></div>
   </div>
 </header>
@@ -178,20 +179,33 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
 <main class="wrap">
   <section class="panel" id="work" role="tabpanel">
     <h2>Projects</h2>
-    <p class="sub">"Live" means you can open it right now; "offline" means it ran on Google Cloud and is down since Nov 27 while I rebuild. Every number comes from the project's own tests or logs.</p>
+    <p class="sub"><!-- legend:start -->
+        <span class="st live"><i></i>live</span> open right now · <span class="st local">on my phone</span> runs on my phone, no cloud · <span class="st res">research</span> research or learning · <span class="st built">built</span> built, never deployed · <span class="st off">retired</span> ran on Google Cloud; retired Nov 27 when the account was switched off
+        <!-- legend:end --></p>
     <div class="tbl-wrap"><table>
       <thead><tr><th>Project</th><th>What it is · proof</th><th>Status</th><th>Links</th></tr></thead>
       <tbody>
-        <tr><td class="name">Solana Pulse<small>flagship</small></td><td>Safety API for AI agents: checks a transaction does exactly what was asked before signing. 19 tools, MCP + x402. Benchmark 9/9, 0/200 false blocks.</td><td><span class="st off">offline</span></td><td class="lk"><a href="https://solana-pulse-gateway-x23jefx3zq-uc.a.run.app/">site</a><a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a><a href="https://t.me/SolanaPulseCheckBot">bot</a></td></tr>
-        <tr><td class="name">Base Pulse</td><td>Same safety layer for agents paying on Base. Flagged 28/28 poisoned addresses, 0 of 88 real payments.</td><td><span class="st off">offline</span></td><td class="lk"><a href="https://base-pulse-x23jefx3zq-uc.a.run.app/">site</a><a href="https://github.com/Timothymycompc/base-pulse">code</a></td></tr>
-        <tr><td class="name">Rug Check</td><td>Free "is this Solana token a rug pull?" page for regular people: Pulse's token check plus who traded it from launch (insider check).</td><td><span class="st off">offline</span></td><td class="lk"><a href="https://rug-check-1021990235790.us-central1.run.app/">site</a><span class="muted">code private</span></td></tr>
-        <tr><td class="name">Drain Check</td><td>Free "was my wallet drained?" page, sister site to Rug Check on the same deploy: paste a wallet or Solscan link, see the biggest move, where the money went and the drain patterns found.</td><td><span class="st off">offline</span></td><td class="lk"><a href="https://drain-check-1021990235790.us-central1.run.app/">site</a><span class="muted">code private</span></td></tr>
-        <tr><td class="name">CashOut Check</td><td>Fake casino / play-to-earn scam checker; every fact sourced. Built from real scams traced by hand.</td><td><span class="st off">offline</span></td><td class="lk"><a href="https://cashout-check-x23jefx3zq-uc.a.run.app/">site</a><a href="https://github.com/Timothymycompc/cashout-check">code</a></td></tr>
-        <tr><td class="name">Firewood Buyers</td><td>Finds likely buyers in 9 North Texas towns from free public data; request form + owner bot.</td><td><span class="st off">offline</span></td><td class="lk"><a href="https://firewood-buyers-x23jefx3zq-uc.a.run.app/need">form</a><a href="https://t.me/Woodfinerbot">bot</a></td></tr>
-        <tr><td class="name">Pulse Phone<small>private</small></td><td>The drain investigation and rug check, rebuilt to run on my phone: no cloud, no subscriptions, free RPC by default. A person at the terminal and an AI over MCP run the same code and get the same report. Tested offline on recorded real cases (3 drain traces, 9 rug cases).</td><td><span class="st built">built</span></td><td class="lk"><span style="opacity:.6">private</span></td></tr>
-        <tr><td class="name">Trading Review</td><td>Memecoin, crypto, stock and forex systems tested with locked years and hidden data; publishes failures. Forward paper test runs hourly.</td><td><span class="st res">research</span></td><td class="lk"><a href="trading.html">results</a><a href="https://github.com/Timothymycompc/trading-review">code</a><a href="https://trade-desk-x23jefx3zq-uc.a.run.app/desk">desk</a></td></tr>
-        <tr><td class="name">V1 Ready</td><td>Measures how many Solana swaps use version 1 transactions (35–44%) and finds apps that can't read them. Runs every 15 min.</td><td><span class="st off">offline</span></td><td class="lk"><a href="#oss" data-tab="oss">fixes</a><span class="muted">private</span></td></tr>
-        <tr><td class="name">More bots</td><td>Money Scan (open grants/bounties), Gig Bidder (job assistant, hard caps), Clip Drop (post a video everywhere).</td><td><span class="st built">built</span></td><td class="lk"><a href="https://github.com/Timothymycompc/dev-log/blob/master/bots-and-tools.md">details</a></td></tr>
+        <!-- projects:start -->
+        <tr><td class="name">Solana Pulse<small>flagship</small></td><td>Safety gateway for AI agents: checks a transaction does exactly what was asked before signing, and whether a token is a known trap. 19 tools, MCP + HTTP, x402 USDC, packages for npm, PyPI, Coinbase AgentKit, elizaOS and Solana Agent Kit. Benchmark 9/9 attack cases, 0 false alarms on 200 real transactions; official MCP registry + 4 curated lists. Being rebuilt off Google Cloud first.</td><td><span class="st off">retired</span></td><td class="lk"><a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a></td></tr>
+        <tr><td class="name">Drain Check</td><td>Free &quot;was my wallet drained?&quot; page: paste a wallet, transaction or Solscan link, see the biggest move, where the money went and the drain patterns found (lookalike dust, sweeper wallets, someone else paying the fees). Fixed after a real case where an 83.9 SOL send was hidden behind dust spam. The trace now runs on my phone in Pulse Phone.</td><td><span class="st off">retired</span></td><td class="lk"><span style="opacity:.6">private</span></td></tr>
+        <tr><td class="name">Rug Check</td><td>Free &quot;is this Solana token a rug pull?&quot; page: Pulse&#x27;s token check plus who traded it from launch (insider check). Verdict first, insider check after. The check now runs on my phone in Pulse Phone.</td><td><span class="st off">retired</span></td><td class="lk"><span style="opacity:.6">private</span></td></tr>
+        <tr><td class="name">Base Pulse</td><td>The same safety layer for agents paying on Base (EVM): recipient checks, approvals, sanctions list, x402 checks. Flagged 28/28 poisoned addresses, 0 of 88 real payments.</td><td><span class="st off">retired</span></td><td class="lk"><a href="https://github.com/Timothymycompc/base-pulse">code</a></td></tr>
+        <tr><td class="name">Pulse Safety Desk</td><td>Open Agentic Web Challenge entry (Cognizant): an agent desk that checks Solana tokens, transactions and wallets for known scam traps before anything is signed. Public repo; live tests passed while it ran.</td><td><span class="st off">retired</span></td><td class="lk"><a href="https://github.com/Timothymycompc/pulse-safety-desk">code</a></td></tr>
+        <tr><td class="name">Pocket Web</td><td>Installable phone app and open agentic website: share anything from your phone and it picks the right agent site from the open agentic web&#x27;s public list, asks your OK, and runs that site&#x27;s agents in your browser. Built for the Open Agentic Web Challenge, Nov 23-25.</td><td><span class="st off">retired</span></td><td class="lk"><a href="https://github.com/Timothymycompc/pocket-web">code</a></td></tr>
+        <tr><td class="name">CashOut Check</td><td>Paste an online casino, play-to-earn game, Telegram game bot or deposit wallet and see the known ways people lose money there, before you deposit. Built from real scams traced by hand; tests use recorded real cases; every fact sourced.</td><td><span class="st off">retired</span></td><td class="lk"><a href="https://github.com/Timothymycompc/cashout-check">code</a></td></tr>
+        <tr><td class="name">Trade Desk</td><td>Memecoin trading desk that called Pulse&#x27;s tools for its data. Every memecoin lane lost in testing, so the lanes were retired (Nov 8-9); the results are in Trading Review.</td><td><span class="st off">retired</span></td><td class="lk"><span style="opacity:.6">private</span></td></tr>
+        <tr><td class="name">V1 Ready</td><td>Measured how many Solana swaps use version 1 transactions (35-44%) and found apps that couldn&#x27;t read them. 45 reports filed; fixes merged in other teams&#x27; code (see the badges).</td><td><span class="st off">retired</span></td><td class="lk"><a href="https://github.com/Timothymycompc#latest-bug-reports-and-fixes">fixes</a></td></tr>
+        <tr><td class="name">Telegram bot</td><td>@SolanaPulseCheckBot: the public Solana Pulse checker in Telegram. Answered from Pulse until Nov 27.</td><td><span class="st off">retired</span></td><td class="lk"><a href="https://t.me/SolanaPulseCheckBot">bot</a></td></tr>
+        <tr><td class="name">Firewood Buyers</td><td>Found likely firewood buyers in 9 North Texas towns from free public data, with a request form and an owner bot. Free data only.</td><td><span class="st off">retired</span></td><td class="lk"><span style="opacity:.6">no public link</span></td></tr>
+        <tr><td class="name">Pulse Phone<small>private</small></td><td>The drain investigation and rug check, rebuilt to run on my phone: no cloud, no subscriptions, free RPC by default. A person at the terminal and an AI over MCP run the same code and get the same report. Tested offline on recorded real cases (3 drain traces, 9 rug cases); every report says where it stopped and what&#x27;s unknown.</td><td><span class="st local">on my phone</span></td><td class="lk"><span style="opacity:.6">private</span></td></tr>
+        <tr><td class="name">Pulse Research<small>private</small></td><td>The research behind the rug and drain checks, as two local pages: how many tokens and wallets were tested, how far back, the share with each sign, and where every number came from. Its own store; never reads the checks&#x27; data or code.</td><td><span class="st local">on my phone</span></td><td class="lk"><span style="opacity:.6">private</span></td></tr>
+        <tr><td class="name">Ops center<small>private</small></td><td>One local page that starts when I type deb in Termux: runs every tool with any of its flags and shows each tool&#x27;s reports. Reads only each tool&#x27;s manifest and asks each tool for the exact data it needs.</td><td><span class="st local">on my phone</span></td><td class="lk"><span style="opacity:.6">private</span></td></tr>
+        <tr><td class="name">Pulse Arcade</td><td>Keno and 21 with free play credits, in the Solana Pulse style. No real money; odds shown. Runs on GitHub Pages.</td><td><span class="st live"><i></i>live</span></td><td class="lk"><a href="https://timothymycompc.github.io/pulse-arcade/">play</a><a href="https://github.com/Timothymycompc/pulse-arcade">code</a></td></tr>
+        <tr><td class="name">Trading Review</td><td>Honest backtests of memecoin, crypto, stock and forex systems: locked test years, hidden data, tests committed before they ran. About 1.5k versions tested; publishes what failed, with all code and raw data.</td><td><span class="st res">research</span></td><td class="lk"><a href="https://timothymycompc.github.io/trading.html">results</a><a href="https://github.com/Timothymycompc/trading-review">code</a></td></tr>
+        <tr><td class="name">Security lab</td><td>Kali NetHunter on an unrooted phone, driven by Claude Code; deliberately broken practice APIs (IDOR, price tampering, no rate limit) attacked and then fixed. Own targets and legal labs only.</td><td><span class="st res">research</span></td><td class="lk"><span style="opacity:.6">no public link</span></td></tr>
+        <tr><td class="name">More bots</td><td>Money Scan (open grants and bounties), Gig Bidder (job assistant, hard caps), Clip Drop (post a video everywhere). Built, not deployed.</td><td><span class="st built">built</span></td><td class="lk"><a href="https://github.com/Timothymycompc/dev-log/blob/master/bots-and-tools.md">details</a></td></tr>
+        <tr><td class="name">Dev Log</td><td>The full story: what I built, what broke, how I fixed it, what I learned. Timeline, lessons, security practices, every number sourced.</td><td><span class="st live"><i></i>live</span></td><td class="lk"><a href="https://github.com/Timothymycompc/dev-log">read</a></td></tr>
+        <!-- projects:end -->
       </tbody>
     </table></div>
   </section>
@@ -249,21 +263,25 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
 
   <section class="panel" id="time" role="tabpanel">
     <h2>Time invested (estimated)</h2>
-    <p class="sub">≈250 hours from Aug 30 to Nov 9, 2026 — about six full work weeks, all off-work. Every day since Oct 10.</p>
+    <p class="sub">≈<span data-auto="hours">317</span> hours from Aug 30, 2026, all off-work. Through Nov 11 from commit sessions plus AI-session history; since then from commit sessions only, so the recent part is a floor.</p>
     <div class="tbl-wrap"><table id="hours">
       <tbody>
-        <tr><td>Solana Pulse<div class="bar"><i data-w="165"></i></div></td><td class="h">~165 h</td></tr>
+        <!-- hours:start -->
+        <tr><td>Solana Pulse<div class="bar"><i data-w="170"></i></div></td><td class="h">~170 h</td></tr>
         <tr><td>Trade Desk (memecoins)<div class="bar"><i data-w="40"></i></div></td><td class="h">~40 h</td></tr>
-        <tr><td>V1 Ready + bug reports<div class="bar"><i data-w="19"></i></div></td><td class="h">~19 h</td></tr>
+        <tr><td>V1 Ready + bug reports<div class="bar"><i data-w="20"></i></div></td><td class="h">~20 h</td></tr>
         <tr><td>Phone setup + AI tooling<div class="bar"><i data-w="17"></i></div></td><td class="h">~17 h</td></tr>
         <tr><td>CashOut Check<div class="bar"><i data-w="10"></i></div></td><td class="h">~10 h</td></tr>
         <tr><td>Base Pulse<div class="bar"><i data-w="9"></i></div></td><td class="h">~9 h</td></tr>
-        <tr><td>Freelance tools<div class="bar"><i data-w="6"></i></div></td><td class="h">~6 h</td></tr>
+        <tr><td>Freelance tools (Gig Bidder, gigs)<div class="bar"><i data-w="6"></i></div></td><td class="h">~6 h</td></tr>
         <tr><td>Night Desk (stocks + forex)<div class="bar"><i data-w="5"></i></div></td><td class="h">~5 h</td></tr>
+        <tr><td>Dev log + portfolio<div class="bar"><i data-w="5"></i></div></td><td class="h">~5 h</td></tr>
         <tr><td>Firewood Buyers<div class="bar"><i data-w="4"></i></div></td><td class="h">~4 h</td></tr>
-        <tr><td>Dev log + portfolio<div class="bar"><i data-w="4"></i></div></td><td class="h">~4 h</td></tr>
-        <tr><td>Rug Check, Money Scan, Clip Drop<div class="bar"><i data-w="2"></i></div></td><td class="h">~2 h</td></tr>
-        <tr class="total"><td>Total (rows overlap slightly)</td><td class="h">≈ 250 h</td></tr>
+        <tr><td>Rug Check + Drain Check, Money Scan, Clip Drop<div class="bar"><i data-w="3"></i></div></td><td class="h">~3 h</td></tr>
+        <tr class="total"><td>Aug 30 – Nov 11</td><td class="h">≈ 256 h</td></tr>
+        <tr><td>Nov 12 – Nov 29: Pulse, Pocket Web, Safety Desk, Pulse Phone, Research, Ops center, Rug/Drain Check, profile + site<div class="bar"><i data-w="61"></i></div></td><td class="h">≈ 61 h</td></tr>
+        <tr class="total"><td>Total</td><td class="h">≈ 317 h</td></tr>
+        <!-- hours:end -->
       </tbody>
     </table></div>
     <p class="note">From git commit sessions + AI-session history. <a href="https://github.com/Timothymycompc/dev-log#time-spent-estimated">method + script</a></p>
@@ -281,13 +299,13 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
         <tr><td class="name">X</td><td class="lk"><a href="https://x.com/solanapulsebots">@solanapulsebots</a></td></tr>
         <tr><td class="name">dev.to</td><td class="lk"><a href="https://dev.to/timothymycompc">dev.to/timothymycompc</a></td></tr>
         <tr><td class="name">Dev log</td><td class="lk"><a href="https://github.com/Timothymycompc/dev-log">dev-log</a><a href="https://github.com/Timothymycompc/dev-log/blob/master/security.md">security</a><a href="https://github.com/Timothymycompc/dev-log/blob/master/apis-cloud-ai.md">APIs, cloud, AI</a></td></tr>
-        <tr><td class="name">Solana Pulse<small>offline since Nov 27</small></td><td class="lk"><a href="https://solana-pulse-gateway-x23jefx3zq-uc.a.run.app/">site</a><a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a><a href="https://t.me/SolanaPulseCheckBot">Telegram</a><a href="https://www.npmjs.com/package/solana-agent-kit-plugin-pulse">npm</a><a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/releases/tag/videos-2026-10-21">videos</a><a href="https://glama.ai/mcp/connectors/io.github.Timothymycompc/solana-pulse-gateway">Glama</a></td></tr>
-        <tr><td class="name">Base Pulse<small>offline since Nov 27</small></td><td class="lk"><a href="https://base-pulse-x23jefx3zq-uc.a.run.app/">site</a><a href="https://github.com/Timothymycompc/base-pulse">code</a></td></tr>
-        <tr><td class="name">Rug Check<small>offline since Nov 27</small></td><td class="lk"><a href="https://rug-check-1021990235790.us-central1.run.app/">site</a></td></tr>
-        <tr><td class="name">Drain Check<small>offline since Nov 27</small></td><td class="lk"><a href="https://drain-check-1021990235790.us-central1.run.app/">site</a></td></tr>
-        <tr><td class="name">CashOut Check<small>offline since Nov 27</small></td><td class="lk"><a href="https://cashout-check-x23jefx3zq-uc.a.run.app/">site</a><a href="https://github.com/Timothymycompc/cashout-check">code</a></td></tr>
-        <tr><td class="name">Firewood Buyers<small>offline since Nov 27</small></td><td class="lk"><a href="https://firewood-buyers-x23jefx3zq-uc.a.run.app/need">form</a><a href="https://t.me/Woodfinerbot">@Woodfinerbot</a></td></tr>
-        <tr><td class="name">Trading Review</td><td class="lk"><a href="trading.html">results page</a><a href="https://github.com/Timothymycompc/trading-review">code + data</a><a href="https://trade-desk-x23jefx3zq-uc.a.run.app/desk">memecoin desk</a></td></tr>
+        <tr><td class="name">Solana Pulse<small>retired Nov 27</small></td><td class="lk"><a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway">code</a><a href="https://t.me/SolanaPulseCheckBot">Telegram</a><a href="https://www.npmjs.com/package/solana-agent-kit-plugin-pulse">npm</a><a href="https://github.com/Timothymycompc/solana-pulse-ai-agent-gateway/releases/tag/videos-2026-10-21">videos</a><a href="https://glama.ai/mcp/connectors/io.github.Timothymycompc/solana-pulse-gateway">Glama</a></td></tr>
+        <tr><td class="name">Base Pulse<small>retired Nov 27</small></td><td class="lk"><a href="https://github.com/Timothymycompc/base-pulse">code</a></td></tr>
+        <tr><td class="name">Rug Check<small>retired Nov 27</small></td><td class="lk"><span style="opacity:.6">now on my phone</span></td></tr>
+        <tr><td class="name">Drain Check<small>retired Nov 27</small></td><td class="lk"><span style="opacity:.6">now on my phone</span></td></tr>
+        <tr><td class="name">CashOut Check<small>retired Nov 27</small></td><td class="lk"><a href="https://github.com/Timothymycompc/cashout-check">code</a></td></tr>
+        <tr><td class="name">Firewood Buyers<small>retired Nov 27</small></td><td class="lk"><a href="https://t.me/Woodfinerbot">@Woodfinerbot</a></td></tr>
+        <tr><td class="name">Trading Review</td><td class="lk"><a href="trading.html">results page</a><a href="https://github.com/Timothymycompc/trading-review">code + data</a></td></tr>
       </tbody>
     </table></div>
   </section>
@@ -311,7 +329,7 @@ footer { padding: 26px 0 50px; color: var(--faint); font-family: var(--mono); fo
     if (!p || !p.classList.contains("panel")) id = "work";
     tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === id ? "true" : "false"); });
     panels.forEach(function (q) { q.classList.toggle("on", q.id === id); });
-    if (id === "time" && !grown) { grown = true; setTimeout(function () { document.querySelectorAll("#hours .bar i").forEach(function (b) { b.style.width = (100 * parseFloat(b.dataset.w) / 165) + "%"; }); }, 60); }
+    if (id === "time" && !grown) { grown = true; setTimeout(function () { document.querySelectorAll("#hours .bar i").forEach(function (b) { b.style.width = (100 * parseFloat(b.dataset.w) / 170) + "%"; }); }, 60); }
     if (scroll) document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
     var t = document.querySelector('.tab[data-tab="' + id + '"]');
     if (t && t.parentNode.scrollTo) t.parentNode.scrollTo({ left: t.offsetLeft - 40, behavior: "smooth" });

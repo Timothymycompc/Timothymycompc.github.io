@@ -1,20 +1,24 @@
-"""Refreshes the live GitHub-derived parts of the portfolio (index.html), nothing else.
+"""Refreshes the parts of the portfolio (index.html) that come from my GitHub profile repo, nothing else.
 
-1. Numbers wrapped in a marker like <span data-auto="fixed">9</span>:
-   - fixed: other teams' projects that fixed a bug I reported, read from the profile's "upstream fixes" badge
-2. The badge row between <!-- badges:start --> and <!-- badges:end -->, pulled from my GitHub profile README
-   (Timothymycompc/timothymycompc), which owns the badges and keeps their numbers current. The site only asks for
-   that one block and draws it as HTML, so the two pages always show the same badges in the same order.
-   If the profile can't be read, the row is left as it is.
-
-Everything else on the page (prose, project facts, hours) is left exactly as written.
-Runs in GitHub Actions. Stdlib only.
+The profile repo (Timothymycompc/timothymycompc) owns the shared facts; this site only asks it for them (a pull):
+- README.md: the badge row between <!-- badges:start --> and <!-- badges:end -->, and the fixes count
+  (its "upstream fixes" badge), shown here in <span data-auto="fixed">.
+- portfolio.json: the one list of projects, statuses and hours, drawn here as
+  <!-- projects:start/end --> (the Projects table rows), <!-- legend:start/end --> (what each status means),
+  <!-- hours:start/end --> (the hours table rows) and <span data-auto="hours"> (the total).
+So the profile and this site always show the same badges, projects, statuses and hours.
+If the profile can't be read, the page is left as it is. Everything else (prose) is left exactly as written.
+Runs in GitHub Actions. Stdlib only. Offline: python3 update_portfolio.py --from <profile README.md> <portfolio.json>
 """
-import html, re, sys, urllib.request
+import html, json, re, sys, urllib.request
 
-ME = "Timothymycompc"
-PROFILE_README = f"https://raw.githubusercontent.com/{ME}/{ME.lower()}/main/README.md"
+RAW = "https://raw.githubusercontent.com/Timothymycompc/timothymycompc/main/"
 BADGES = re.compile(r"<!-- badges:start -->(.*?)<!-- badges:end -->", re.S)
+STATUS = {  # status -> (css class, label); the meaning of each comes from portfolio.json
+    "live": ("live", "live"), "local": ("local", "on my phone"), "research": ("res", "research"),
+    "built": ("built", "built"), "retired": ("off", "retired"),
+}
+e = html.escape
 
 
 def badges_html(md):
@@ -25,46 +29,85 @@ def badges_html(md):
     out = []
     for b in re.finditer(r"\[!\[([^\]]*)\]\(([^)\s]+)\)\]\(([^)\s]+)\)|!\[([^\]]*)\]\(([^)\s]+)\)", m.group(1)):
         if b.group(1) is not None:
-            alt, src, href = b.group(1), b.group(2), b.group(3)
-            out.append(f'<a href="{html.escape(href)}"><img src="{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy"></a>')
+            out.append(f'<a href="{e(b.group(3))}"><img src="{e(b.group(2))}" alt="{e(b.group(1))}" loading="lazy"></a>')
         else:
-            out.append(f'<img src="{html.escape(b.group(5))}" alt="{html.escape(b.group(4))}" loading="lazy">')
+            out.append(f'<img src="{e(b.group(5))}" alt="{e(b.group(4))}" loading="lazy">')
     return "\n    ".join(out) if out else None
 
 
 def fixed_count(md):
     m = re.search(r"upstream_fixes_from_my_reports-(\d+)_projects", md)
-    return {"fixed": m.group(1)} if m else {}
+    return m.group(1) if m else None
 
 
-def profile():
-    """(numbers, badge row) from the profile README; nothing if it can't be read, so the page is left as is."""
-    try:
-        req = urllib.request.Request(PROFILE_README, headers={"User-Agent": "portfolio-stats"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            md = r.read().decode("utf-8")
-        return fixed_count(md), badges_html(md)
-    except Exception as e:
-        print(f"profile not read ({e}); page left as is")
-        return {}, None
+def status_html(s):
+    cls, label = STATUS[s]
+    return f'<span class="st {cls}">' + ("<i></i>" if s == "live" else "") + f"{label}</span>"
 
 
-def apply(s, values, badges):
-    for key, val in values.items():
-        s = re.sub(rf'(data-auto="{key}">)\d+(<)', rf'\g<1>{val}\g<2>', s)
-    if badges:
-        s = BADGES.sub(lambda _: f"<!-- badges:start -->\n    {badges}\n    <!-- badges:end -->", s)
+def projects_html(data):
+    rows = []
+    for p in data["projects"]:
+        tag = f"<small>{e(p['tag'])}</small>" if p.get("tag") else ""
+        links = "".join(f'<a href="{e(l["url"])}">{e(l["label"])}</a>' if l.get("url") else f'<span style="opacity:.6">{e(l["label"])}</span>'
+                        for l in p["links"]) or '<span style="opacity:.6">no public link</span>'
+        rows.append(f'<tr><td class="name">{e(p["name"])}{tag}</td><td>{e(p["about"])} {e(p["proof"])}</td>'
+                    f'<td>{status_html(p["status"])}</td><td class="lk">{links}</td></tr>')
+    return "\n        ".join(rows)
+
+
+def legend_html(data):
+    return " · ".join(f"{status_html(k)} {e(v)}" for k, v in data["statuses"].items())
+
+
+def hours_html(data):
+    h = data["hours"]
+    rows = [f'<tr><td>{e(n)}<div class="bar"><i data-w="{v}"></i></div></td><td class="h">~{v} h</td></tr>' for n, v in h["rows"]]
+    rows.append(f'<tr class="total"><td>Aug 30 – {e(h["rows_through"])}</td><td class="h">≈ {h["rows_total"]} h</td></tr>')
+    rows.append(f'<tr><td>{e(h["since"]["label"])}<div class="bar"><i data-w="{h["since"]["hours"]}"></i></div></td><td class="h">≈ {h["since"]["hours"]} h</td></tr>')
+    rows.append(f'<tr class="total"><td>Total</td><td class="h">≈ {h["total"]} h</td></tr>')
+    return "\n        ".join(rows)
+
+
+def put(s, key, body):
+    return re.sub(rf"<!-- {key}:start -->.*?<!-- {key}:end -->", lambda _: f"<!-- {key}:start -->\n        {body}\n        <!-- {key}:end -->", s, flags=re.S)
+
+
+def apply(s, md, data):
+    if md:
+        badges, fixed = badges_html(md), fixed_count(md)
+        if badges:
+            s = BADGES.sub(lambda _: f"<!-- badges:start -->\n    {badges}\n    <!-- badges:end -->", s)
+        if fixed:
+            s = re.sub(r'(data-auto="fixed">)\d+(<)', rf"\g<1>{fixed}\g<2>", s)
+    if data:
+        s = put(s, "projects", projects_html(data))
+        s = put(s, "legend", legend_html(data))
+        s = put(s, "hours", hours_html(data))
+        s = re.sub(r'(data-auto="hours">)\d+(<)', rf"\g<1>{data['hours']['total']}\g<2>", s)
+        s = re.sub(r"~\d+ hours since Aug 2026", f"~{data['hours']['total']} hours since Aug 2026", s)
     return s
 
 
+def fetch(name):
+    try:
+        req = urllib.request.Request(RAW + name, headers={"User-Agent": "portfolio-stats"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read().decode("utf-8")
+    except Exception as ex:
+        print(f"{name} not read from the profile ({ex}); its parts left as they are")
+        return None
+
+
 if __name__ == "__main__":
-    # Offline: python3 update_portfolio.py --from <profile README.md>
-    if len(sys.argv) == 3 and sys.argv[1] == "--from":
-        md = open(sys.argv[2]).read()
-        values, badges = fixed_count(md), badges_html(md)
+    if len(sys.argv) == 4 and sys.argv[1] == "--from":
+        md, raw = open(sys.argv[2]).read(), open(sys.argv[3]).read()
     else:
-        values, badges = profile()
+        md, raw = fetch("README.md"), fetch("portfolio.json")
+    data = json.loads(raw) if raw else None
+    if data and any(p["status"] not in STATUS for p in data["projects"]):
+        raise SystemExit("portfolio.json has a status this site doesn't know; add it to STATUS")
     p = "index.html"
     s = open(p).read()
-    open(p, "w").write(apply(s, values, badges))
-    print({**values, "badges": "updated" if badges else "unchanged"})
+    open(p, "w").write(apply(s, md, data))
+    print({"badges": bool(md), "projects": len(data["projects"]) if data else 0, "hours": data["hours"]["total"] if data else None})

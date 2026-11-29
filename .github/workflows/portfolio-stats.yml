@@ -1,5 +1,5 @@
 name: Update portfolio numbers
-# Refreshes the data-auto numbers and the badge row (pulled from the profile README) in index.html. Prose is untouched.
+# Pulls the shared facts from the profile repo (badges, fixes count, portfolio.json: projects, statuses, hours) into index.html. Prose is untouched.
 on:
   schedule:
     # 10 minutes after each profile refresh, so both pages show the same numbers
