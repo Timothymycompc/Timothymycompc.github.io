@@ -89,6 +89,27 @@ def apply(s, md, data):
     return s
 
 
+GATEWAY_JSON = "https://raw.githubusercontent.com/Timothymycompc/solana-pulse-ai-agent-gateway/main/gateway.json"
+
+
+def follow_gateway(s, gw):
+    """Every old Pulse address (gateway.json 'previous', the one file that owns the address) becomes the current one."""
+    for old in (gw or {}).get("previous", []):
+        if old and old != gw["solana"]:
+            s = s.replace(old, gw["solana"])
+    return s
+
+
+def fetch_gateway():
+    try:
+        req = urllib.request.Request(GATEWAY_JSON, headers={"User-Agent": "portfolio-stats"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception as ex:
+        print(f"gateway.json not read ({ex}); addresses left as they are")
+        return None
+
+
 def fetch(name):
     try:
         req = urllib.request.Request(RAW + name, headers={"User-Agent": "portfolio-stats"})
@@ -107,7 +128,12 @@ if __name__ == "__main__":
     data = json.loads(raw) if raw else None
     if data and any(p["status"] not in STATUS for p in data["projects"]):
         raise SystemExit("portfolio.json has a status this site doesn't know; add it to STATUS")
+    gw = fetch_gateway()
+    for page in ("trading.html",):
+        t = open(page).read()
+        if follow_gateway(t, gw) != t:
+            open(page, "w").write(follow_gateway(t, gw))
     p = "index.html"
     s = open(p).read()
-    open(p, "w").write(apply(s, md, data))
+    open(p, "w").write(follow_gateway(apply(s, md, data), gw))
     print({"badges": bool(md), "projects": len(data["projects"]) if data else 0, "hours": data["hours"]["total"] if data else None})
