@@ -93,10 +93,12 @@ GATEWAY_JSON = "https://raw.githubusercontent.com/Timothymycompc/solana-pulse-ai
 
 
 def follow_gateway(s, gw):
-    """Every old Pulse address (gateway.json 'previous', the one file that owns the address) becomes the current one."""
+    """Every old Pulse address (gateway.json 'previous') becomes the current address of the service it belonged to.
+    Entries are {"url": old, "now": "solana" | "base"} (a plain string means a Solana address)."""
     for old in (gw or {}).get("previous", []):
-        if old and old != gw["solana"]:
-            s = s.replace(old, gw["solana"])
+        url, now = (old, "solana") if isinstance(old, str) else (old.get("url"), old.get("now", "solana"))
+        if url and gw.get(now) and url != gw[now]:
+            s = s.replace(url, gw[now])
     return s
 
 
